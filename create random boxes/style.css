@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: f1;
+  src: url('../responsive\ website/Chillax-Variable.ttf');
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: black;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.button{
+  color: white;
+  padding: 1rem;
+  background-color: red;
+  border-radius: 0.5rem;
+  font-weight: 800;
+  font-size: 1.3rem;
+  font-family: f1;
+  cursor: pointer;
+  z-index: 10;
+  
+
+}
+
+.button:hover{
+  transform: scale(1.1);
+}
+
+div{
+  border-radius: 50%;
+}
+
