@@ -1,0 +1,362 @@
+@mixin flex-column($gap: 0rem) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+@mixin flex-row($justify-content: space-between) {
+    display: flex;
+    flex-direction: row;
+    justify-content: $justify-content;
+}
+
+
+@font-face {
+    font-family: f1;
+    src: url(./Chillax-Variable.ttf);
+}
+
+* {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+
+}
+
+html {
+    font-family: f1;
+    color: rgb(244, 244, 244);
+
+}
+
+body {
+    background-color: #121212;
+}
+
+section {
+    max-width: 2000px;
+}
+
+
+main {
+
+    width: 100%;
+
+    @include flex-column(0rem);
+    align-items: center;
+
+
+    section {
+        width: 100%;
+        @include flex-column(1rem);
+        padding: 1rem;
+
+        .top {
+            width: 100%;
+
+
+            img {
+                width: 100%;
+                border-radius: 0.5rem;
+                height: 100%;
+                object-fit: cover;
+
+            }
+
+        }
+
+        .bottom {
+            background-color: #1E1E1E;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            @include flex-column(3rem);
+
+
+
+
+            .text {
+                @include flex-column(1rem);
+
+
+                h1 {
+
+                    font-size: 3rem;
+                    text-transform: uppercase;
+                    font-weight: 400;
+                    line-height: 1.2;
+
+                }
+
+
+                p {
+
+                    font-weight: 400;
+                    font-size: 1.3rem;
+                    opacity: 0.6;
+                    line-height: 1.2;
+                }
+
+                button {
+                    width: fit-content;
+                    padding: 0.7rem 1rem;
+                    border: none;
+                    outline: none;
+                    border-radius: 0.5rem;
+
+                }
+
+            }
+        }
+
+        .bottom>p {
+            margin-bottom: 4rem;
+        }
+
+    }
+
+}
+
+
+section.view2 {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    row-gap: 2rem;
+    column-gap: 2rem;
+    text-align: center;
+    padding: 1.5rem 1.5rem;
+
+
+    .text1 {
+        p {
+            width: 90%;
+            font-size: 0.9rem;
+            letter-spacing: 1.5;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 420;
+            letter-spacing: 1.5;
+        }
+    }
+
+
+}
+
+
+
+
+section.view2.our-team {
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+
+
+
+
+}
+
+
+
+section.view6 {
+    width: 100%;
+    padding: 1rem;
+
+
+    .card {
+        width: 100%;
+        background-image: url(./6.webp);
+        @include flex-column(0rem);
+        justify-content: space-between;
+        background-size: cover;
+        aspect-ratio: 1/1;
+        border-radius: 0.5rem;
+        padding: 1rem;
+
+        i,
+        .name {
+            background-color: rgba(118, 117, 117, 0.375);
+            backdrop-filter: blur(50px);
+            border: 1px solid rgba(127, 123, 123, 0.796);
+
+        }
+
+        .social-media {
+            @include flex-row(flex-end);
+            font-size: 1.1rem;
+            gap: 1rem;
+
+
+            i {
+                padding: 0.7rem;
+                border-radius: 50%;
+
+            }
+        }
+
+        .name {
+            @include flex-row();
+            padding: 1rem;
+            border-radius: 0.2rem;
+            font-size: 1rem;
+        }
+
+    }
+
+    .card:nth-child(2) {
+        background-image: url(./3.webp);
+    }
+
+    .card:nth-child(3) {
+        background-image: url(./4.webp);
+    }
+}
+
+
+section.view7 {
+
+    .bottom {
+        gap: 0rem;
+    }
+
+    .bottom>p {
+        margin-bottom: 0rem;
+    }
+
+    .bottom .text {
+
+        gap: 6rem;
+    }
+}
+
+
+
+
+
+
+
+@media (min-width:900px) {
+
+    main {
+        section.view1 {
+            flex-direction: row;
+            padding: 1rem;
+
+            .top,
+            .bottom {
+                width: 50%;
+            }
+
+            .bottom {
+
+                justify-content: space-between;
+                padding: 2.5rem;
+
+
+                .text {
+
+                    gap: 1.5rem;
+
+
+                    h1 {
+                        font-size: 3rem;
+
+                    }
+
+                    p {
+                        width: 80%;
+                        font-size: 1.2rem;
+
+                    }
+
+                }
+
+
+            }
+
+
+        }
+
+
+        section.view2 {
+            @include flex-row(space-evenly);
+        }
+
+        section.view3 {
+
+            display: flex;
+            flex-direction: row-reverse;
+
+            .top,
+            .bottom {
+                width: 50%;
+            }
+
+            .bottom {
+                justify-content: space-between;
+                padding: 3rem;
+
+                .text {
+
+                    h1 {
+                        font-size: 2.5rem;
+                    }
+
+                    p {
+                        /* This tells the browser to split the paragraph text into 2 columns */
+                        column-count: 2;
+
+                        /* Adds a comfortable gap between the two text sections */
+                        column-gap: 2rem;
+
+                        font-size: 1.2rem;
+
+
+                    }
+
+                }
+            }
+        }
+
+        section.view4 {
+            flex-direction: row;
+
+        }
+
+        section.view6 {
+            display: flex;
+            flex-direction: row;
+
+        }
+
+        section.view7 {
+
+            .bottom {
+
+                justify-content: flex-start;
+
+                .text {
+
+                    gap: 15rem;
+
+
+                }
+
+            }
+        }
+
+    }
+}
