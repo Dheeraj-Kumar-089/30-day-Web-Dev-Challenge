@@ -1,0 +1,315 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+@font-face {
+  font-family: f1;
+  src: url('../responsive\ website/Chillax-Variable.ttf');
+}
+
+@font-face {
+  font-family: f2;
+  src: url('../fonts/Inter/Inter-VariableFont_opsz\,wght.ttf');
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: #0f0f0f;
+}
+
+
+.main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  filter: blur(20px) brightness(0.8) saturate(100%) contrast(100%);
+  /* Sirf background blur hoga, text nahi */
+  transform: scale(1.15);
+  height: 100%;
+  /* Apni background image ka path yahan daalein */
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: top;
+  animation: zoomBg 20s linear infinite alternate;
+
+  z-index: -1;
+  /* Yeh background ko sabse peeche bhej dega */
+}
+
+.main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+}
+
+@keyframes zoomBg {
+  from {
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1.3);
+  }
+}
+
+.main {
+
+  height: 85%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+
+}
+
+.left {
+  z-index: 50;
+  width: 45%;
+  height: 100%;
+
+  padding: 5rem 3rem;
+  padding-left: 8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+.right {
+  z-index: 10;
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  padding: 5rem 2rem;
+
+}
+
+.right h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  font-family: f1;
+
+}
+
+.part1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.7rem;
+
+  gap: 1rem;
+
+
+}
+
+.part2 {
+  margin-right: 1rem;
+  font-family: f2;
+}
+
+.song-card:nth-last-of-type(1) {
+  border-bottom: 1px solid #5a5a5a;
+}
+
+.part1 h3 {
+  font-size: 1rem;
+  font-family: f2;
+
+}
+
+.all-songs {
+  padding-right: 10rem;
+}
+
+.song-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #5a5a5a;
+
+
+
+}
+
+
+
+
+.left img {
+  background-size: cover;
+  height: 100%;
+  width: 100%;
+
+}
+
+.part1 img {
+  background-size: cover;
+  width: 55px;
+  height: 55px;
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 15%;
+  padding: 0rem 2rem;
+
+
+  position: relative;
+  background: #0b0b0b;
+
+  background:
+    linear-gradient(to right,
+      #0f0f0f,
+      #212121,
+      #0f0f0f);
+
+
+}
+
+.player::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+
+  background:
+    linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent);
+
+}
+
+.menu {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.player h3 {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 50%;
+  background-color: #313030;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.player h3:active {
+  scale: 0.9;
+}
+
+.song-card:hover {
+  background-color: #313030;
+}
+
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: #555;
+  border-radius: 20px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+}
+
+.time {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  font-family: f1;
+
+}
+
+.progress {
+  width: 5%;
+  height: 100%;
+  background: red;
+  border-radius: 20px;
+
+
+}
+
+.time {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1;
+
+}
+
+.seek {
+
+  position: relative;
+  width: 13px;
+  height: 13px;
+  background: white;
+  border-radius: 50%;
+  left: -3px;
+
+
+}
+
+@media (max-width:768px) {
+      
+  .main{
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    align-items: center; 
+    padding: 0.5rem 0.5rem;
+  }
+
+  .left{
+    padding: 1rem 1rem;
+    height: 50%;
+    width: 60%;
+    
+
+  }
+
+  .right{
+    padding: 1rem 1rem;
+    width: 100%;
+  }
+
+  .all-songs {
+  padding-right: 1rem;
+
+}
+}
+
+.main {
+  max-width: 2000px;
+}
+
+.player{
+  max-width: 2000px;
+}
