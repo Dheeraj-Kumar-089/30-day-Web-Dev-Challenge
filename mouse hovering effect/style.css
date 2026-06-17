@@ -1,0 +1,45 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: f1;
+  src: url('../responsive\ website/Chillax-Variable.ttf');
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: black;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.button{
+  color: white;
+  padding: 1rem;
+  
+  border-radius: 0.5rem;
+  font-weight: 800;
+  font-size: 4rem;
+  font-family: f1;
+  z-index: 10;
+  mix-blend-mode: difference;
+
+}
+
+.cursor{
+  position: absolute;
+  /* position: fixed; agar scoll krne par bhi shi se kaam krwana h */
+  height: 30px;
+  width: 30px;
+  background-color: white;
+  border-radius: 50%;
+  transition: all linear 0.1s;
+}
+
