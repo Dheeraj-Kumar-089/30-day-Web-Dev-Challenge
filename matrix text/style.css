@@ -1,0 +1,42 @@
+* {
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: f1;
+    src: url('../fonts/Orbitron/Orbitron-VariableFont_wght.ttf');
+}
+
+
+@font-face {
+  font-family: f2;
+  src: url('../fonts/Inter/Inter-VariableFont_opsz\,wght.ttf');
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+
+html{
+    font-family: f1;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+p {
+    color: rgb(5, 217, 5);
+    text-transform: uppercase;
+    font-size: 4rem;
+    font-weight: 800;
+    -webkit-text-stroke: 0.5px green;
+
+}
