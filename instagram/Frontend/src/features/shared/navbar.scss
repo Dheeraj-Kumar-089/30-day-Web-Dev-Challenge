@@ -1,0 +1,43 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    min-height: 3.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #dbdbdb;
+    backdrop-filter: blur(10px);
+
+    p {
+        width: min(100%, 470px);
+        color: #262626;
+        font-size: 1.65rem;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .button {
+        flex: 0 0 auto;
+        padding: 0.55rem 0.9rem;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        background-color: #0095f6;
+        color: #fff;
+    }
+}
+
+@media (max-width: 520px) {
+    .navbar {
+        min-height: 3.5rem;
+
+        p {
+            font-size: 1.45rem;
+        }
+    }
+}

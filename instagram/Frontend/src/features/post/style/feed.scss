@@ -1,0 +1,165 @@
+.feed-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background: #fafafa;
+    color: #262626;
+
+    .feed {
+        width: min(100%, 470px);
+        padding: 1.5rem 0 3rem;
+
+        .posts {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .post {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+            .user {
+                min-height: 3.5rem;
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+                padding: 0.75rem 0.875rem;
+
+                .img-wrapper {
+                    width: 2.5rem;
+                    aspect-ratio: 1/1;
+                    flex: 0 0 auto;
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 2px;
+                    background: conic-gradient(
+                        from 210deg,
+                        #feda75,
+                        #fa7e1e,
+                        #d62976,
+                        #962fbf,
+                        #4f5bd5,
+                        #feda75
+                    );
+                }
+
+                img {
+                    width: 100%;
+                    aspect-ratio: 1/1;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 2px solid #fff;
+                    background: #efefef;
+                }
+
+                p {
+                    font-size: 0.9rem;
+                    font-weight: 650;
+                    color: #262626;
+                    line-height: 1.2;
+                }
+            }
+
+            > img {
+                width: 100%;
+                aspect-ratio: 1/1;
+                display: block;
+                object-fit: cover;
+                background: #efefef;
+                border-top: 1px solid #efefef;
+                border-bottom: 1px solid #efefef;
+            }
+
+            .icons {
+                min-height: 2.875rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.5rem 0.75rem 0.25rem;
+
+                .left {
+                    display: flex;
+                    gap: 0.25rem;
+                }
+
+                .right {
+                    display: flex;
+                }
+
+                .like {
+                    color: #ed4956;
+                }
+
+                svg {
+                    width: 1.65rem;
+                    aspect-ratio: 1/1;
+                    color: #262626;
+                    display: block;
+                    transition: color 0.15s ease, transform 0.15s ease;
+                }
+
+                button {
+                    width: 2.25rem;
+                    aspect-ratio: 1/1;
+                    display: grid;
+                    place-items: center;
+                    background-color: transparent;
+                    border: none;
+                    outline: none;
+                    cursor: pointer;
+                    border-radius: 50%;
+
+                    &:hover svg {
+                        color: #737373;
+                    }
+
+                    &:active svg {
+                        transform: scale(0.9);
+                    }
+                }
+            }
+
+            .bottom {
+                padding: 0 0.875rem 0.95rem;
+
+                .caption {
+                    color: #262626;
+                    font-size: 0.92rem;
+                    line-height: 1.4;
+                    overflow-wrap: anywhere;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 520px) {
+    .feed-page {
+        .feed {
+            width: 100%;
+            padding-top: 0;
+
+            .posts {
+                gap: 0.5rem;
+            }
+
+            .post {
+                border-left: none;
+                border-right: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    }
+}
