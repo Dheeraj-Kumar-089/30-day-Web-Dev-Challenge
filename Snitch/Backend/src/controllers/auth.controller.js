@@ -1,12 +1,13 @@
 import userModel from "../models/user.model.js";
-import jwt from "jsonwebtoken"
+import jwt from "jsonwebtoken";
+import { config } from "../config/config.js";
 
 
-async function sendTokenResponse(user, res) {
+async function sendTokenResponse(user, res, message) {
     const token = jwt.sign({
         id: user._id,
     }, config.JWT_SECRET, {
-        expiesIn: '7d'
+        expiresIn: "7d"
     });
 
     res.cookie("token", token);
@@ -26,7 +27,7 @@ async function sendTokenResponse(user, res) {
 }
 
 export const register = async (req, res) => {
-    const { email, contact, password, fullname } = req.body;
+    const { email, contact, password, fullname, isSeller } = req.body;
 
     try {
         const existingUser = await userModel.findOne({
@@ -42,7 +43,7 @@ export const register = async (req, res) => {
             contact,
             password,
             fullname,
-            role: isSeller?"seller":"buyer"
+            role: isSeller ? "seller" : "buyer"
         });
 
         await sendTokenResponse(user, res, "User registered successfully");
@@ -51,3 +52,71 @@ export const register = async (req, res) => {
         return res.status(500).json({ message: "Internal server error" });
     }
 };
+
+
+export async function login(req, res) {
+    const { email, password } = req.body;
+    const user = await userModel.findOne({ email });
+    if (!user) {
+        return res.status(400).json({ message: "Invalid email or password" });
+    }
+
+    const isPasswordMatch = await user.comparePassword(password);
+    if (!isPasswordMatch) {
+        return res.status(400).json({ message: "Invalid password" });
+    }
+
+    await sendTokenResponse(user, res, "User logged in successfully");
+
+}
+
+
+export const googleCallback = async (req, res) => {
+    const { id, displayName, emails, photos } = req.user
+    const email = emails[ 0 ].value;  // array of objects me aayega , isliye pehle email only
+    const profilePic = photos[ 0 ].value;
+
+
+    // agar email exist nhi krta db me toh register krdo otherwise login
+    let user = await userModel.findOne({
+        email
+    })
+
+    if (!user) {
+        user = await userModel.create({
+            email,
+            googleId: id,
+            fullname: displayName,
+        })
+    } else if (!user.googleId) {
+        user.googleId = id;
+        await user.save();
+    }
+
+
+    const token = jwt.sign({
+        id: user._id,
+    }, config.JWT_SECRET, {
+        expiresIn: "7d"
+    })
+
+    res.cookie("token", token)
+
+    res.redirect("http://localhost:5173/")
+}
+
+export const getMe = async (req, res) => {
+    const user = req.user;
+
+    res.status(200).json({
+        message: "User fetched successfully",
+        success: true,
+        user: {
+            id: user._id,
+            email: user.email,
+            contact: user.contact,
+            fullname: user.fullname,
+            role: user.role
+        }
+    })
+}

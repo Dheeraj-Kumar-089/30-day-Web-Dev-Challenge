@@ -7,7 +7,7 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: function () {
-            return !this.googleId;
+            return !this.googleId;  // this means agar google id hai toh password ki need nhi hai ow password ki need hai
         }
     },
     fullname: { type: String, required: true },
