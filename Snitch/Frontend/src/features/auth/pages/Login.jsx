@@ -14,128 +14,118 @@ const Login = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData({
-            ...formData,
-            [name]: value
-        });
+        setFormData({ ...formData, [name]: value });
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await handleLogin({
-                email: formData.email,
-                password: formData.password
-            });
-            navigate('/');
+            const user = await handleLogin(formData);
+            if(user.role === "buyer") navigate("/");
+            else if(user.role === "seller") navigate("/seller/dashboard");
         } catch (error) {
             console.error("Login failed:", error);
         }
     };
 
     return (
-        <div className="min-h-screen bg-[#121212] text-[#e5e2e1] font-sans flex">
+        <div className="bg-surface-container-lowest text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+            <header className="fixed top-0 w-full z-50 h-20 px-4 md:px-margin-desktop flex items-center justify-center border-b border-outline-variant bg-surface-container-lowest">
+                <Link to="/" className="font-headline-md text-headline-md font-black tracking-tighter text-primary">SNITCH</Link>
+            </header>
             
-            {/* Left Side - Image/Branding (Hidden on Mobile, Visible on Desktop) */}
-            <div className="hidden lg:flex lg:w-1/2 relative bg-black items-center justify-center overflow-hidden">
-                <div 
-                    className="absolute inset-0 z-0 opacity-40 bg-cover bg-center transition-transform duration-1000 hover:scale-105"
-                    style={{ backgroundImage: "url('https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=2071&auto=format&fit=crop')" }}
-                ></div>
-                {/* Gradient overlay for smooth blending */}
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#121212] via-[#121212]/20 to-transparent"></div>
-                <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#121212]/50 to-transparent"></div>
-                
-                <div className="relative z-20 text-center px-12 flex flex-col items-center">
-                    <h1 className="text-6xl font-extrabold text-white tracking-widest mb-6 uppercase drop-shadow-lg">
-                        Snitch
-                    </h1>
-                    <div className="w-16 h-1 bg-[#ffd700] mb-6"></div>
-                    <p className="text-xl text-[#d0c6ab] font-light tracking-wide max-w-md mx-auto leading-relaxed">
-                        Welcome back. Access your personalized shopping experience.
-                    </p>
-                </div>
-            </div>
-
-            {/* Right Side - Form */}
-            <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-24 relative z-20">
-                <div className="w-full max-w-md bg-[#1E1E1E] lg:bg-transparent lg:border-none lg:shadow-none border border-[#2A2A2A] rounded-2xl p-10 md:p-12 lg:p-0 shadow-2xl transition-all duration-300">
-                    
-                    <div className="mb-12 lg:text-left text-center">
-                        <h2 className="text-3xl lg:text-4xl font-bold text-white tracking-tight mb-3">Welcome Back</h2>
-                        <p className="text-[#999077] text-sm lg:text-base">Enter your details to log in to your account.</p>
-                    </div>
-
-                    <form onSubmit={handleSubmit} className="space-y-8">
-                        <div className="space-y-8 lg:space-y-10">
-                            {/* Email */}
-                            <div className="relative">
-                                <input 
-                                    type="email" 
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="Email"
-                                    required
-                                    className="w-full bg-transparent border-b border-[#2A2A2A] focus:border-[#ffd700] text-white placeholder-transparent focus:outline-none focus:ring-0 pb-3 peer transition-colors text-lg"
-                                />
-                                <label 
-                                    htmlFor="email" 
-                                    className="absolute left-0 -top-4 text-[#999077] text-xs uppercase tracking-wider transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-[#999077] peer-placeholder-shown:top-1 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#ffd700]"
-                                >
-                                    Email Address
-                                </label>
-                            </div>
-
-                            {/* Password */}
-                            <div className="relative">
-                                <input 
-                                    type="password" 
-                                    id="password"
-                                    name="password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    placeholder="Password"
-                                    required
-                                    className="w-full bg-transparent border-b border-[#2A2A2A] focus:border-[#ffd700] text-white placeholder-transparent focus:outline-none focus:ring-0 pb-3 peer transition-colors text-lg"
-                                />
-                                <label 
-                                    htmlFor="password" 
-                                    className="absolute left-0 -top-4 text-[#999077] text-xs uppercase tracking-wider transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-[#999077] peer-placeholder-shown:top-1 peer-focus:-top-4 peer-focus:text-xs peer-focus:text-[#ffd700]"
-                                >
-                                    Password
-                                </label>
-                            </div>
-                        </div>
-
-                        <div className="flex justify-end mt-4">
-                            <a href="#" className="text-sm text-[#999077] hover:text-[#ffd700] transition-colors">Forgot password?</a>
-                        </div>
-
-                        <div className="mt-8 mb-4 flex items-center justify-center space-x-4">
-                            <span className="h-px bg-[#2A2A2A] w-full"></span>
-                            <span className="text-[#999077] text-xs font-medium uppercase tracking-wider">or</span>
-                            <span className="h-px bg-[#2A2A2A] w-full"></span>
-                        </div>
-
-                        {/* Google Auth Button */}
-                        <ContinueWithGoogle />
-
-                        {/* Submit Button */}
-                        <button 
-                            type="submit" 
-                            className="w-full bg-[#ffd700] hover:bg-[#e9c400] text-black font-bold text-lg py-4 px-6 rounded-lg shadow-[0_4px_14px_0_rgba(255,215,0,0.2)] hover:shadow-[0_6px_20px_rgba(255,215,0,0.3)] hover:-translate-y-0.5 transition-all duration-200 tracking-wider uppercase"
-                        >
-                            Log In
-                        </button>
+            <main className="flex-grow flex items-center justify-center pt-20">
+                <div className="w-full max-w-[1440px] mx-auto px-4 md:px-margin-desktop py-12 md:py-section-gap">
+                    <div className="flex flex-col lg:flex-row gap-gutter">
                         
-                        <p className="text-center lg:text-left text-sm text-[#999077] mt-8">
-                            Don't have an account? <Link to="/register" className="text-[#ffd700] font-semibold hover:underline hover:text-white transition-colors ml-1">Create one here</Link>
-                        </p>
-                    </form>
+                        <div className="w-full lg:w-1/2 relative h-[300px] lg:h-[700px] overflow-hidden">
+                            <img 
+                                alt="Login Image" 
+                                className="absolute inset-0 w-full h-full object-cover object-center filter grayscale" 
+                                src="https://lh3.googleusercontent.com/aida/AP1WRLv30yTNJqLozQd_IK2PvL2okyF0ROykSJXVW6haxmknK4Ts6FTRbEZQzPKVE7Ckrf7hecKiyfF-lf1RMYkdGApC0po-Jg3jECWOwAjZm9t9J1yQkoU_3Hqf8A_tZ_t73axpQ0QiRACsL8jJSNv64plqpMAXpOUkpO19V-Tprxt3-rvjxvzcDf-PCcoaP6rOM5eEMG5AgjZRbXSCp9iOT6vP4dqoEFBWWdQGiGt3mF_xkd1Z4VlwBKc6UFo"
+                            />
+                            <div className="absolute inset-0 bg-black bg-opacity-10"></div>
+                        </div>
+
+                        <div className="w-full lg:w-1/2 flex flex-col justify-center px-0 lg:px-24 mt-8 lg:mt-0">
+                            <div className="mb-12">
+                                <h1 className="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-4">SIGN IN</h1>
+                                <p className="font-body-md text-body-md text-on-surface-variant">Access your curated lookbook and order history.</p>
+                            </div>
+                            
+                            <form onSubmit={handleSubmit} className="space-y-6 mb-12">
+                                <div>
+                                    <label className="block font-label-sm text-label-sm text-on-surface mb-2 uppercase" htmlFor="email">Email Address</label>
+                                    <input 
+                                        className="w-full h-12 px-4 font-body-md text-body-md text-on-surface transition-colors duration-200 border border-[#E0E0E0] rounded-none bg-transparent focus:border-black focus:outline-none focus:ring-0" 
+                                        id="email" 
+                                        name="email" 
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required 
+                                        type="email"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block font-label-sm text-label-sm text-on-surface mb-2 uppercase" htmlFor="password">Password</label>
+                                    <input 
+                                        className="w-full h-12 px-4 font-body-md text-body-md text-on-surface transition-colors duration-200 border border-[#E0E0E0] rounded-none bg-transparent focus:border-black focus:outline-none focus:ring-0" 
+                                        id="password" 
+                                        name="password" 
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        required 
+                                        type="password"
+                                    />
+                                </div>
+                                <div className="flex items-center justify-between mt-4">
+                                    <label className="flex items-center space-x-2 cursor-pointer">
+                                        <input className="form-checkbox h-4 w-4 text-primary border-[#E0E0E0] rounded-none focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+                                        <span className="font-body-md text-body-md text-on-surface-variant">Remember Me</span>
+                                    </label>
+                                    <a className="font-label-sm text-label-sm text-primary underline underline-offset-4 hover:opacity-70 transition-opacity" href="#">FORGOT PASSWORD?</a>
+                                </div>
+                                <button className="w-full h-14 bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider hover:opacity-90 transition-opacity duration-200 cursor-pointer" type="submit">
+                                    Sign In
+                                </button>
+                            </form>
+                            
+                            <div className="relative flex items-center py-5 mb-12">
+                                <div className="flex-grow border-t border-outline-variant"></div>
+                                <span className="flex-shrink-0 mx-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Or</span>
+                                <div className="flex-grow border-t border-outline-variant"></div>
+                            </div>
+                            
+                            <div className="mb-8">
+                                <ContinueWithGoogle />
+                            </div>
+
+                            <div>
+                                <h2 className="font-headline-md text-headline-md text-primary mb-4 uppercase">NEW TO SNITCH?</h2>
+                                <p className="font-body-md text-body-md text-on-surface-variant mb-6">Create an account for faster checkout, exclusive access to new arrivals, and to manage your architectural minimalism collection.</p>
+                                <button 
+                                    onClick={() => navigate('/register')}
+                                    className="w-full h-14 bg-surface-container-lowest border border-primary text-primary font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-high transition-colors duration-200 cursor-pointer" 
+                                    type="button"
+                                >
+                                    Create Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </main>
+            
+            <footer className="w-full py-12 bg-surface flex flex-col md:flex-row justify-between items-center px-4 md:px-margin-desktop gap-8 border-t border-outline-variant mt-auto">
+                <div className="font-headline-md text-headline-md font-black text-primary">SNITCH</div>
+                <div className="font-label-sm text-label-sm uppercase tracking-widest text-secondary text-center md:text-left">
+                    © 2026 SNITCH. ARCHITECTURAL MINIMALISM.
+                </div>
+                <nav className="flex gap-6">
+                    <a className="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary underline-offset-4 hover:underline transition-colors duration-300" href="#">Privacy Policy</a>
+                    <a className="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary underline-offset-4 hover:underline transition-colors duration-300" href="#">Terms of Service</a>
+                </nav>
+            </footer>
         </div>
     );
 };

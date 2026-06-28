@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Snitch - Architectural Minimalism</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2f3131",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary-container": "#1b1b1b",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-container": "#848484",
+                        "inverse-primary": "#c6c6c6",
+                        "surface-container-low": "#f3f3f4",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-primary": "#FFFFFF",
+                        "outline": "#7e7576",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "primary": "#000000",
+                        "on-primary-container": "#848484",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8e8",
+                        "border-low-contrast": "#E0E0E0",
+                        "outline-variant": "#cfc4c5",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#4c4546",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-secondary-container": "#5f6161",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#1b1b1b",
+                        "tertiary": "#000000",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#dcdddd",
+                        "secondary": "#5d5f5f",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface-container-highest": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "gutter": "24px",
+                        "section-gap": "120px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; color: #000000; margin: 0; padding-top: 80px; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface text-primary antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-primary-container text-primary dark:text-primary-fixed fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Brand -->
+<div class="font-headline-md text-headline-md font-black tracking-tighter text-primary dark:text-primary-fixed">
+                SNITCH
+            </div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md uppercase tracking-wider text-primary dark:text-primary-fixed border-b border-primary dark:border-primary-fixed pb-1 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Collections</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 cursor-pointer active:opacity-70" href="#">New Arrivals</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Best Sellers</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Stories</a>
+</div>
+<!-- Actions -->
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer active:opacity-70 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" data-icon="search">search</span>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer active:opacity-70 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" data-icon="person">person</span>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer active:opacity-70 hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" data-icon="shopping_bag">shopping_bag</span>
+</div>
+</div>
+</nav>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="w-full relative h-[70vh] md:h-[80vh] bg-surface-container-lowest flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Hero Image" class="w-full h-full object-cover object-center opacity-90 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzBoGjD4tCQqr1qJhyiGj_5xe7XBMaA6u5DNsxxbRfAxBhR3eFqd0kcxtriMqtLKOY1XLyC4tyuOVRaJ4ppZcqnYGw2yCJDDED_Do9wvwOhIDMrx-3LjeCe34bAYmoJ_SG926mguUTfPRMZIrujDB4LyDi90zOqAf6Twawty_MEIiVYx2491k4xUlkNcp24OlxncO00SJxuFNyjYeZY50bqakMGmAmkzwzdENVFSEv5bRHZVhU33YxtlUnc7Eaa8rtvWB368pAmbqe"/>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+<h1 class="font-display-lg text-display-lg text-on-primary bg-primary bg-opacity-70 px-4 py-2 uppercase tracking-tighter mb-8 border border-on-primary">THE NEW STANDARD</h1>
+<button class="bg-primary text-on-primary px-8 py-4 font-label-md text-label-md uppercase tracking-widest hover:bg-inverse-surface transition-colors duration-300 rounded-none border border-primary">
+                    Shop Now
+                </button>
+</div>
+</section>
+<!-- New Arrivals Section -->
+<section class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="flex justify-between items-end border-b border-border-low-contrast pb-4 mb-12">
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight">New Arrivals</h2>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="group cursor-pointer flex flex-col">
+<div class="w-full aspect-[0.73] bg-surface-container mb-4 overflow-hidden relative">
+<img alt="Essential Tee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF-zzPSGHYLuSlPQ4PUOktPBAw1Us3ts9fbY388P_gaYMnwpsL2Att65OIsUFW2ZegnqFtI2aprR55sKkmUtnjk4SBXT-GuVLZtyLubRni05ZMSgqGe1qT0fre8hUCIVZ6PXYlLzlT69QMfSHP_BPZWMp5aVmONybeSTU-Qc_aYYDg8ZfH0z3VR9vi7lX3R0la1luHTKTLp93dWIx2F8BzaEVExC0fXVVa8ctUZYphhwk6AE4bXqP8sIg8_4c5eZbS76TjywHKYTFI"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest border border-primary px-2 py-1 font-label-sm text-label-sm uppercase">New</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md text-primary uppercase">Essential Tee</h3>
+<span class="font-body-md text-body-md text-secondary">$45</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer flex flex-col">
+<div class="w-full aspect-[0.73] bg-surface-container mb-4 overflow-hidden">
+<img alt="Tailored Trousers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC4Vzsug1cKzpKzyHQbojWUsWu0dswEdzTfJf_4S7Iyu9TuyLX7Q1UWu1h9xSIZuMQLuqvoDZy9x6gDSNDHfx__LANFtcD1fLtUKHdU4_HAHt6KK5Ydqp7mZQh6O9ms_tCMkp4aSuecqoOId61NFoOAbafei5BnffjEu1bTef5__H7lzA-QI2miRTzlmvQ4qcqxO9p2bVCcqnMyxNrfGF8H9eXT3CFVBLcKW6NqKGcsTkLhUfyjdUIjLIydRzBtoX6KgaJvaKyyftf"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md text-primary uppercase">Tailored Trousers</h3>
+<span class="font-body-md text-body-md text-secondary">$120</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer flex flex-col">
+<div class="w-full aspect-[0.73] bg-surface-container mb-4 overflow-hidden relative">
+<img alt="Black Denim Jacket" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9BsyP2N3hZjXQSbHlDnL8T7ZfCgxwuTYowiDcwHRfaHqVgzDR7aSP5z626hqOsfLPvuPX_UAKANBRAfVX2qYyuVM7_3aiwQwfrkdgoUyXCkW-R6nmehqysWLbbZMINqsel2MqmdzGYnE1EddfUxnUURIwyErOEpOYHYzxMhVAht7SyaAjqLaCAXBdLChzQm4WR951KSQ8PZAUJhx2wNMo1ZWefGChG_tRK5iIAAD8oDXyRmYYOqFJue6oOj8P6QkBr2An0GCmWygx"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest border border-primary px-2 py-1 font-label-sm text-label-sm uppercase">Bestseller</div>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md text-primary uppercase">Black Denim Jacket</h3>
+<span class="font-body-md text-body-md text-secondary">$180</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group cursor-pointer flex flex-col">
+<div class="w-full aspect-[0.73] bg-surface-container mb-4 overflow-hidden">
+<img alt="Premium Cotton Tee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF-zzPSGHYLuSlPQ4PUOktPBAw1Us3ts9fbY388P_gaYMnwpsL2Att65OIsUFW2ZegnqFtI2aprR55sKkmUtnjk4SBXT-GuVLZtyLubRni05ZMSgqGe1qT0fre8hUCIVZ6PXYlLzlT69QMfSHP_BPZWMp5aVmONybeSTU-Qc_aYYDg8ZfH0z3VR9vi7lX3R0la1luHTKTLp93dWIx2F8BzaEVExC0fXVVa8ctUZYphhwk6AE4bXqP8sIg8_4c5eZbS76TjywHKYTFI"/>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-label-md text-label-md text-primary uppercase">Premium Cotton Tee</h3>
+<span class="font-body-md text-body-md text-secondary">$45</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-primary-container w-full py-section-gap border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-8 max-w-[1440px] mx-auto">
+<div class="font-headline-md text-headline-md font-black text-primary dark:text-primary-fixed">
+                SNITCH
+            </div>
+<div class="flex flex-wrap justify-center gap-6 md:gap-8">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 underline-offset-4 hover:underline" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 underline-offset-4 hover:underline" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 underline-offset-4 hover:underline" href="#">Shipping &amp; Returns</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 underline-offset-4 hover:underline" href="#">Contact</a>
+</div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-on-secondary-container">
+                © 2024 SNITCH. ARCHITECTURAL MINIMALISM.
+            </div>
+</div>
+</footer>
+</body></html>

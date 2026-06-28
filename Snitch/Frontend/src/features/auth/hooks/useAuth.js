@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux";
-import { register,login } from "../api/auth.api";
+import { register,login,getMe } from "../services/auth.api";
 import { setError, setLoading, setUser } from "../states/auth.slice";
 
 
@@ -21,10 +21,24 @@ export const useAuth = () => {
         return data.user
     }
 
+
+    async function handleGetMe() {
+        try {
+            dispatch(setLoading(true))
+            const data = await getMe()
+            dispatch(setUser(data.user))
+        } catch (err) {
+            console.log(err)
+        } finally {
+            dispatch(setLoading(false))
+        }
+    }
+
     return {
         handleRegister,
-        handleLogin
-    };
+        handleLogin,
+        handleGetMe
+    }
 
 
 };

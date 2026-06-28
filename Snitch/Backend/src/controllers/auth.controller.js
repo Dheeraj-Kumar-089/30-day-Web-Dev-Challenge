@@ -55,19 +55,23 @@ export const register = async (req, res) => {
 
 
 export async function login(req, res) {
-    const { email, password } = req.body;
-    const user = await userModel.findOne({ email });
-    if (!user) {
-        return res.status(400).json({ message: "Invalid email or password" });
+    try {
+        const { email, password } = req.body;
+        const user = await userModel.findOne({ email });
+        if (!user) {
+            return res.status(400).json({ message: "Invalid email or password" });
+        }
+
+        const isPasswordMatch = await user.comparePassword(password);
+        if (!isPasswordMatch) {
+            return res.status(400).json({ message: "Invalid password" });
+        }
+
+        await sendTokenResponse(user, res, "User logged in successfully");
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({ message: "Internal server error" });
     }
-
-    const isPasswordMatch = await user.comparePassword(password);
-    if (!isPasswordMatch) {
-        return res.status(400).json({ message: "Invalid password" });
-    }
-
-    await sendTokenResponse(user, res, "User logged in successfully");
-
 }
 
 

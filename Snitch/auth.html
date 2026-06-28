@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Snitch - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#cfc4c5",
+                      "on-primary-fixed": "#1b1b1b",
+                      "tertiary-container": "#1b1b1b",
+                      "surface-dim": "#dadada",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-primary": "#FFFFFF",
+                      "surface": "#f9f9f9",
+                      "on-surface-variant": "#333333",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "primary-container": "#1b1b1b",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary-fixed-variant": "#474747",
+                      "primary-fixed": "#e2e2e2",
+                      "surface-container-low": "#f3f3f4",
+                      "secondary-fixed": "#e2e2e2",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "surface-bright": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "primary": "#000000",
+                      "primary-fixed-dim": "#c6c6c6",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "border-low-contrast": "#E0E0E0",
+                      "tertiary": "#000000",
+                      "outline": "#7e7576",
+                      "surface-tint": "#5e5e5e",
+                      "inverse-surface": "#2f3131",
+                      "background": "#f9f9f9",
+                      "on-secondary-fixed-variant": "#454747",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-tertiary": "#ffffff",
+                      "inverse-primary": "#c6c6c6",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#848484",
+                      "on-background": "#1a1c1c",
+                      "surface-container": "#eeeeee",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#5f6161",
+                      "on-tertiary-container": "#848484",
+                      "surface-container-high": "#e8e8e8",
+                      "secondary-container": "#dcdddd",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "secondary": "#5d5f5f",
+                      "inverse-on-surface": "#f0f1f1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "base": "4px",
+                      "margin-mobile": "16px",
+                      "section-gap": "120px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Input Styles to match Architectural Minimalism */
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            border: 1px solid #E0E0E0;
+            border-radius: 0;
+            background-color: transparent;
+        }
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="text"]:focus {
+            border-color: #000000;
+            outline: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+<!-- Top Navigation - Suppressed for transactional page intent (Login), but kept Minimal Brand Anchor -->
+<header class="fixed top-0 w-full z-50 h-20 px-margin-desktop flex items-center justify-center border-b border-outline-variant bg-surface-container-lowest">
+<a class="font-headline-md text-headline-md font-black tracking-tighter text-primary" href="#">SNITCH</a>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex items-center justify-center pt-20">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Image Side-car -->
+<div class="w-full lg:w-1/2 relative h-[500px] lg:h-auto overflow-hidden">
+<img alt="" class="absolute inset-0 w-full h-full object-cover object-center filter grayscale" src="https://lh3.googleusercontent.com/aida/AP1WRLv30yTNJqLozQd_IK2PvL2okyF0ROykSJXVW6haxmknK4Ts6FTRbEZQzPKVE7Ckrf7hecKiyfF-lf1RMYkdGApC0po-Jg3jECWOwAjZm9t9J1yQkoU_3Hqf8A_tZ_t73axpQ0QiRACsL8jJSNv64plqpMAXpOUkpO19V-Tprxt3-rvjxvzcDf-PCcoaP6rOM5eEMG5AgjZRbXSCp9iOT6vP4dqoEFBWWdQGiGt3mF_xkd1Z4VlwBKc6UFo"/>
+<div class="absolute inset-0 bg-black bg-opacity-10"></div>
+</div>
+<!-- Forms Area -->
+<div class="w-full lg:w-1/2 flex flex-col justify-center px-0 lg:px-24">
+<div class="mb-16">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-4">SIGN IN</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Access your curated lookbook and order history.</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-6 mb-section-gap">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-2 uppercase" for="login-email">Email Address</label>
+<input class="w-full h-12 px-4 font-body-md text-body-md text-on-surface transition-colors duration-200" id="login-email" name="login-email" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-2 uppercase" for="login-password">Password</label>
+<input class="w-full h-12 px-4 font-body-md text-body-md text-on-surface transition-colors duration-200" id="login-password" name="login-password" required="" type="password"/>
+</div>
+<div class="flex items-center justify-between mt-4">
+<label class="flex items-center space-x-2 cursor-pointer">
+<input class="form-checkbox h-4 w-4 text-primary border-primary rounded-none focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant">Remember Me</span>
+</label>
+<a class="font-label-sm text-label-sm text-primary underline underline-offset-4 hover:opacity-70 transition-opacity" href="#">FORGOT PASSWORD?</a>
+</div>
+<button class="w-full h-14 bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider hover:opacity-90 transition-opacity duration-200" type="submit">
+                            Sign In
+                        </button>
+</form>
+<!-- Divider -->
+<div class="relative flex items-center py-5 mb-section-gap">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink-0 mx-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Or</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Create Account Section -->
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">NEW TO SNITCH?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Create an account for faster checkout, exclusive access to new arrivals, and to manage your architectural minimalism collection.</p>
+<button class="w-full h-14 bg-surface-container-lowest border border-primary text-primary font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-high transition-colors duration-200" type="button">
+                            Create Account
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer - Kept for completion, even on transactional -->
+<footer class="w-full py-section-gap bg-surface flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-8 border-t border-outline-variant">
+<div class="font-headline-md text-headline-md font-black text-primary">SNITCH</div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary text-center md:text-left">
+            © 2024 SNITCH. ARCHITECTURAL MINIMALISM.
+        </div>
+<nav class="flex gap-6">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary underline-offset-4 hover:underline transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary underline-offset-4 hover:underline transition-colors duration-300" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary hover:text-primary underline-offset-4 hover:underline transition-colors duration-300" href="#">Contact</a>
+</nav>
+</footer>
+</body></html>

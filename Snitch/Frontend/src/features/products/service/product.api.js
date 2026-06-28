@@ -26,22 +26,19 @@ export async function getProductById(productId) {
     return response.data
 }
 
-export async function addProductVariant(productId, newProductVariant) {
-
-    console.log(newProductVariant)
-
-    const formData = new FormData()
-
-    newProductVariant.images.forEach((image) => {
-        formData.append(`images`, image.file)
-    })
-
-    formData.append("stock", newProductVariant.stock)
-    formData.append("priceAmount", newProductVariant.price)
-    formData.append("attributes", JSON.stringify(newProductVariant.attributes))
+export async function addProductVariant(productId, variantData) {
+    const formData = new FormData();
+    
+    formData.append('attributes', JSON.stringify(variantData.attributes));
+    formData.append('stock', variantData.stock);
+    formData.append('priceAmount', variantData.priceAmount);
+    
+    if (variantData.images && Array.isArray(variantData.images)) {
+        variantData.images.forEach((img) => {
+            if (img?.file) formData.append('images', img.file);
+        });
+    }
 
     const response = await productApiInstance.post(`/${productId}/variants`, formData)
-
     return response.data
-
 }

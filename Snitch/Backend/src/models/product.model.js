@@ -19,18 +19,39 @@ const productSchema = new mongoose.Schema({
         type: priceSchema,
         required: true
     },
-    images:[
+    images: [
         {
             url: {
                 type: String,
                 required: true
             }
         }
+    ],
+    variants: [
+        {
+            images: [
+                {
+                    url: {
+                        type: String,
+                        required: true
+                    }
+                }
+            ],
+            stock: {
+                type: Number,
+                default: 0
+            },
+            attributes: {     //kiske basis pe alag hai - color, size? since we don't know variants kiske basis pe alag hai , so ek object bana lenge aur sbhi variants ko store kr lenge
+                type: Map,
+                of: String
+            },
+            price: {
+                type: priceSchema,
+            }
+        },
+
     ]
-}, {
-    timestamps: true
-}
-)
+}, { timestamps: true })
 
 
 const productModel = mongoose.model('product', productSchema);

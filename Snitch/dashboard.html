@@ -1,0 +1,246 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Snitch Seller Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "secondary-container": "#dcdddd",
+                        "border-low-contrast": "#E0E0E0",
+                        "background": "#f9f9f9",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "outline-variant": "#cfc4c5",
+                        "on-primary-container": "#848484",
+                        "on-surface-variant": "#333333",
+                        "on-error-container": "#93000a",
+                        "outline": "#7e7576",
+                        "tertiary": "#000000",
+                        "surface-container-low": "#f3f3f4",
+                        "on-tertiary-container": "#848484",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-fixed": "#e2e2e2",
+                        "primary": "#000000",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "secondary": "#5d5f5f",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-on-surface": "#f0f1f1",
+                        "secondary-fixed": "#e2e2e2",
+                        "inverse-surface": "#2f3131",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9f9",
+                        "tertiary-container": "#1b1b1b",
+                        "primary-container": "#1b1b1b",
+                        "surface-tint": "#5e5e5e",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c6c6c6",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary-container": "#5f6161",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container": "#eeeeee",
+                        "surface-bright": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "tertiary-fixed": "#e2e2e2"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "section-gap": "120px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased overflow-x-hidden min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-8 bg-surface-container-lowest h-full w-64 border-r border-border-low-contrast z-50">
+<div class="px-8 mb-12 flex flex-col items-start">
+<img alt="Snitch Seller Logo" class="w-16 h-16 object-contain mb-4" src="https://lh3.googleusercontent.com/aida/AP1WRLtt_xCjuSXpTnEjRwVqxioACfHP530XQbwQGDqcLNRzcMRYXBa3B88UMtDz3x2FgdhAUCBF1pFg8YfBcpCRfzPbZae4l4j5eyt0kllwgxu9L7kraDhqMNlj7XrATMl6xa12vwbLGB4hn549UxX77qiVN3LKWXuxGxVUCAOm2QUMgMmb5r-BqNv73gUZrL7z7iaxrYRJabxWneWJaHa_nSh8nrJY2LVYXEiMwQY33n1-XMlT8ghMFOtJSE3S">
+<h1 class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">SNITCH</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-1">Seller Portal</span>
+</div>
+<nav class="flex-1 flex flex-col gap-y-2 px-4">
+<a class="flex items-center py-3 text-primary font-bold border-l-4 border-primary pl-4 font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-4">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center py-3 text-on-surface-variant pl-5 font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-4">inventory_2</span>
+                Products
+            </a>
+<a class="flex items-center py-3 text-on-surface-variant pl-5 font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-4">shopping_bag</span>
+                Orders
+            </a>
+<a class="flex items-center py-3 text-on-surface-variant pl-5 font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-low transition-colors duration-200 mt-auto" href="#">
+<span class="material-symbols-outlined mr-4">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-margin-desktop sticky top-0 z-40 bg-surface-container-lowest w-full h-16 border-b border-border-low-contrast">
+<div class="flex items-center w-1/3">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-border-low-contrast focus:border-primary focus:ring-0 font-body-md text-body-md transition-colors rounded-none placeholder-on-surface-variant" placeholder="Search..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-secondary hover:text-primary transition-opacity scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-secondary hover:text-primary transition-opacity scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 px-margin-desktop py-12 pb-section-gap">
+<!-- Greeting -->
+<section class="mb-12">
+<h2 class="font-headline-lg text-headline-lg text-primary">Welcome back, Admin</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Here is what's happening with your store today.</p>
+</section>
+<!-- Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-16">
+<!-- Metric Card 1 -->
+<div class="border border-border-low-contrast p-8 bg-surface-container-lowest flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-2">Total Sales</span>
+<span class="font-display-lg text-primary text-headline-lg">$128,430</span>
+<div class="mt-4 flex items-center text-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+<span class="">+12.5% from last month</span>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="border border-border-low-contrast p-8 bg-surface-container-lowest flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-2">Total Orders</span>
+<span class="font-display-lg text-primary text-headline-lg">1,240</span>
+<div class="mt-4 flex items-center text-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+<span class="">+5.2% from last month</span>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="border border-border-low-contrast p-8 bg-surface-container-lowest flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-2">Active Products</span>
+<span class="font-display-lg text-primary text-headline-lg">84</span>
+<div class="mt-4 flex items-center text-sm font-label-md text-label-md text-on-surface-variant">
+<span class="">4 products low on stock</span>
+</div>
+</div>
+</section>
+<!-- Recent Orders Table Section -->
+<section class="border border-border-low-contrast bg-surface-container-lowest">
+<div class="p-6 border-b border-border-low-contrast flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary">Recent Orders</h3>
+<button class="bg-primary text-on-primary px-8 py-4 font-label-md text-label-md uppercase hover:bg-surface-tint transition-colors rounded-none">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead>
+<tr class="border-b border-border-low-contrast bg-surface-container-lowest">
+<th class="p-6 font-label-sm text-label-sm uppercase text-on-surface-variant font-bold w-1/4">Order ID</th>
+<th class="p-6 font-label-sm text-label-sm uppercase text-on-surface-variant font-bold w-1/4">Customer Name</th>
+<th class="p-6 font-label-sm text-label-sm uppercase text-on-surface-variant font-bold w-1/4">Status</th>
+<th class="p-6 font-label-sm text-label-sm uppercase text-on-surface-variant font-bold w-1/4 text-right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-border-low-contrast hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-label-md text-label-md">#ORD-9082</td>
+<td class="p-6">Elena Rossi</td>
+<td class="p-6">
+<span class="inline-block px-2 py-1 border border-border-low-contrast font-label-sm text-label-sm uppercase tracking-wider">Paid</span>
+</td>
+<td class="p-6 text-right font-label-md text-label-md">$450.00</td>
+</tr>
+<tr class="border-b border-border-low-contrast hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-label-md text-label-md">#ORD-9081</td>
+<td class="p-6">Marcus Chen</td>
+<td class="p-6">
+<span class="inline-block px-2 py-1 border border-border-low-contrast font-label-sm text-label-sm uppercase tracking-wider">Pending</span>
+</td>
+<td class="p-6 text-right font-label-md text-label-md">$125.50</td>
+</tr>
+<tr class="border-b border-border-low-contrast hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-label-md text-label-md">#ORD-9080</td>
+<td class="p-6">Sophia Martinez</td>
+<td class="p-6">
+<span class="inline-block px-2 py-1 border border-border-low-contrast font-label-sm text-label-sm uppercase tracking-wider">Paid</span>
+</td>
+<td class="p-6 text-right font-label-md text-label-md">$890.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 font-label-md text-label-md">#ORD-9079</td>
+<td class="p-6">David Kim</td>
+<td class="p-6">
+<span class="inline-block px-2 py-1 border border-border-low-contrast font-label-sm text-label-sm uppercase tracking-wider">Paid</span>
+</td>
+<td class="p-6 text-right font-label-md text-label-md">$210.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+
+
+</body></html>

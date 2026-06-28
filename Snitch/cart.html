@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopping Cart | AESTHETE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#848484",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "secondary-container": "#dcdddd",
+                        "on-background": "#1a1c1c",
+                        "secondary": "#5d5f5f",
+                        "outline": "#7e7576",
+                        "tertiary-container": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2e2e2",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-secondary-container": "#5f6161",
+                        "background": "#f9f9f9",
+                        "on-primary-fixed": "#1b1b1b",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "surface": "#f9f9f9",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface-container": "#eeeeee",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1b1b1b",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "primary": "#000000",
+                        "surface-dim": "#dadada",
+                        "on-primary": "#FFFFFF",
+                        "on-surface-variant": "#333333",
+                        "on-error": "#ffffff",
+                        "tertiary": "#000000",
+                        "outline-variant": "#cfc4c5",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c6c6c6",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "inverse-surface": "#2f3131",
+                        "on-surface": "#1a1c1c",
+                        "primary-fixed": "#e2e2e2",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#454747",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-tint": "#5e5e5e",
+                        "on-primary-container": "#848484",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container-highest": "#e2e2e2",
+                        "border-low-contrast": "#E0E0E0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "4px",
+                        "margin-mobile": "16px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-background border-b border-outline-variant">
+<div class="font-headline-lg text-headline-lg tracking-tighter text-primary uppercase">
+            AESTHETE
+        </div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">Collections</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">New Arrivals</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">Best Sellers</a>
+<a class="text-secondary font-label-md text-label-md hover:text-primary transition-colors duration-200 uppercase tracking-widest" href="#">Stories</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="cursor-pointer active:opacity-70 hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="cursor-pointer active:opacity-70 hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="cursor-pointer active:opacity-70 text-primary transition-colors duration-200 relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="mt-20 px-margin-desktop py-16 min-h-screen max-w-[1440px] mx-auto">
+<header class="mb-16">
+<h1 class="font-display-lg text-display-lg tracking-tight uppercase">Your Bag</h1>
+<p class="text-secondary mt-2 font-label-md text-label-md tracking-wider">2 ITEMS IN YOUR CART</p>
+</header>
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Items Table Section -->
+<div class="flex-grow">
+<div class="w-full">
+<!-- Table Header -->
+<div class="grid grid-cols-12 pb-6 border-b border-outline-variant text-secondary font-label-sm text-label-sm uppercase tracking-widest">
+<div class="col-span-6">Product</div>
+<div class="col-span-2 text-center">Size</div>
+<div class="col-span-2 text-center">Quantity</div>
+<div class="col-span-2 text-right">Price</div>
+</div>
+<!-- Item 1 -->
+<div class="grid grid-cols-12 py-10 border-b border-outline-variant items-center group">
+<div class="col-span-6 flex gap-8 items-center">
+<div class="w-32 aspect-[0.73] overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="Premium Black Denim Jacket" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLvo06btA6uNK075S8fpKZOU9I-SpdXEZLjLhiTp372G2CwCIUlZwAcy9wAgacizBZ8_f0xSmGTgHedz7S6QcdUWFbicF1BiaaWVgsDME6luIhdpOEJoqBnI_AmZOLf12iDH-ES6axv_ya8_tgTBm-tBeoPmrLdpbdbdssPDcTB3Oz6G7aLwDdEt2OMYpWKM8fRra-b1qus-fJsQHyXlC-9Wixhg6AJbOkN-vK7v-KnIjzXl2WgrLxGc18w"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Premium Black Denim Jacket</h3>
+<p class="text-secondary font-body-md text-body-md mt-1">Raw Selvedge Finish</p>
+<button class="mt-4 text-error font-label-sm text-label-sm uppercase tracking-widest hover:underline transition-all">Remove</button>
+</div>
+</div>
+<div class="col-span-2 text-center font-body-lg text-body-lg text-primary">M</div>
+<div class="col-span-2 flex justify-center">
+<div class="flex items-center border border-primary px-3 py-1 gap-4">
+<button class="hover:text-secondary transition-colors" onclick="this.nextElementSibling.innerText = Math.max(1, parseInt(this.nextElementSibling.innerText) - 1)">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-md text-label-md w-4 text-center">1</span>
+<button class="hover:text-secondary transition-colors" onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="col-span-2 text-right font-headline-md text-headline-md text-primary">$490.00</div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-12 py-10 border-b border-outline-variant items-center group">
+<div class="col-span-6 flex gap-8 items-center">
+<div class="w-32 aspect-[0.73] overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="Tailored Black Trousers" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLv0PxXPQjh9zzaYKI1djq-FPe3SoEBo0gudTy2b0XwBe362jrXrmHRS4qTmXv0XoKnCtXBZYS8jX--EJvQdRSg0YltEygHDfpsWfZYtiR9tuVdDteFli__Nck9RFRn8DBL60YdcdNQUUFsNOKlKq3nH1u_jWHyBIhI0TtnDwvC0z6uscdJqlfnoHcu4hUw2Y4SRWbGdAvWfFQHLKYDoHGTX_ZV_-5Z0Uz5hL5MAYQ4HHgpJi19bc0urRCIA"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">Tailored Black Trousers</h3>
+<p class="text-secondary font-body-md text-body-md mt-1">Slim Architectural Fit</p>
+<button class="mt-4 text-error font-label-sm text-label-sm uppercase tracking-widest hover:underline transition-all">Remove</button>
+</div>
+</div>
+<div class="col-span-2 text-center font-body-lg text-body-lg text-primary">L</div>
+<div class="col-span-2 flex justify-center">
+<div class="flex items-center border border-primary px-3 py-1 gap-4">
+<button class="hover:text-secondary transition-colors" onclick="this.nextElementSibling.innerText = Math.max(1, parseInt(this.nextElementSibling.innerText) - 1)">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-md text-label-md w-4 text-center">1</span>
+<button class="hover:text-secondary transition-colors" onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="col-span-2 text-right font-headline-md text-headline-md text-primary">$320.00</div>
+</div>
+</div>
+<!-- Continue Shopping -->
+<div class="mt-12">
+<a class="flex items-center gap-2 text-secondary hover:text-primary transition-colors font-label-md text-label-md uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Continue Shopping
+                    </a>
+</div>
+</div>
+<!-- Order Summary Section -->
+<aside class="w-full lg:w-[400px] bg-white p-10 h-fit sticky top-32 border border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-primary uppercase tracking-tighter mb-8 pb-4 border-b border-outline-variant">Order Summary</h2>
+<div class="space-y-6 mb-10">
+<div class="flex justify-between items-center">
+<span class="text-secondary font-label-md text-label-md uppercase">Subtotal</span>
+<span class="text-primary font-body-lg text-body-lg font-bold">$810.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-label-md text-label-md uppercase">Shipping</span>
+<span class="text-primary font-body-lg text-body-lg font-bold">Calculated at next step</span>
+</div>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant">
+<span class="text-primary font-label-md text-label-md font-bold uppercase tracking-widest">Total</span>
+<span class="text-primary font-headline-md text-headline-md">$810.00</span>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-5 font-label-md text-label-md uppercase tracking-widest hover:bg-on-surface-variant transition-colors active:scale-[0.98] duration-150">
+                        Proceed to Checkout
+                    </button>
+<p class="text-[10px] text-secondary-container text-center uppercase tracking-widest">Taxes and Duties included</p>
+</div>
+<!-- Coupon Section -->
+<div class="mt-12 pt-8 border-t border-outline-variant">
+<label class="block font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-3">Promo Code</label>
+<div class="flex gap-2">
+<input class="flex-grow border border-border-low-contrast px-4 py-2 focus:outline-none focus:border-primary text-label-md uppercase placeholder:text-outline-variant" placeholder="ENTER CODE" type="text"/>
+<button class="px-6 py-2 border border-primary text-primary font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">Apply</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Editorial Spacing -->
+<div class="h-section-gap"></div>
+<!-- Footer -->
+<footer class="w-full py-20 px-margin-desktop flex flex-col md:flex-row justify-between items-start gap-12 bg-background border-t border-outline-variant">
+<div class="flex flex-col gap-6 max-w-sm">
+<div class="font-headline-md text-headline-md tracking-tighter text-primary uppercase">
+                AESTHETE
+            </div>
+<p class="text-secondary font-body-md text-body-md leading-relaxed">
+                Defining modern luxury through architectural precision and minimalist design. Crafted for the discerning individual.
+            </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-16">
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest">Shop</h4>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">New Arrivals</a>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Archives</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest">Support</h4>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Shipping &amp; Returns</a>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest">Contact</h4>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Newsletter</a>
+<a class="text-secondary font-body-md text-body-md hover:text-primary transition-colors" href="#">Customer Care</a>
+</div>
+</div>
+</footer>
+<!-- Copyright Bar -->
+<div class="w-full px-margin-desktop py-8 flex justify-between items-center border-t border-outline-variant bg-background">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-widest">© 2024 AESTHETE. ALL RIGHTS RESERVED.</span>
+<div class="flex gap-8">
+<span class="material-symbols-outlined text-secondary text-lg">payment</span>
+<span class="material-symbols-outlined text-secondary text-lg">shield</span>
+<span class="material-symbols-outlined text-secondary text-lg">lock</span>
+</div>
+</div>
+<script>
+        // Simple logic for interactive elements
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Future expansion: Cart logic could go here
+                console.log('Action performed: ' + btn.innerText);
+            });
+        });
+    </script>
+</body></html>

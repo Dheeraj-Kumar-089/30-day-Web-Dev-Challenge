@@ -17,3 +17,4 @@ const priceSchema = new mongoose.Schema({
 
 export default priceSchema;
 
+// to reduce the redundancy of price schema
