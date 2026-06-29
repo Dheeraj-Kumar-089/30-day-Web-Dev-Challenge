@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend    # build is telling that bakend service ka dockerfile ./backend folder me milega
+    ports:
+      - "3000:3000"     # port will do the mapping of ports
+    volumes:           #bind mount - docker ignore ko ignore krte h . usko implement nhi krte . .env bhi copy hoga container ke andar not in image
+      - ./backend:/app          # backend folder ke andar ki sbhi chijo ko container ke /app folder me copy aur sync kr do
+      - backend_node_modules:/app/node_modules # bakcend ke andar node modules ko replace kro jo docker image ke andar node_modules bane h unse
+    command: npx nodemon -L server.js     # this will reflect the changes in server
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: npm run dev
+
+volumes:
+  backend_node_modules:
+  frontend_node_modules:
