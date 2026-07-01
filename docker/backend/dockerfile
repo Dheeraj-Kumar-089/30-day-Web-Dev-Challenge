@@ -1,0 +1,19 @@
+# its a combination of node version 20 and linux OS . so now we get the two thing node and os fron one file
+FROM node:20-alpine  
+
+
+# ab saara command /app directory se run hoga aur pura code /app folder ke andar jayega
+WORKDIR /app
+
+
+# copy package.json to the docker image
+COPY package.json /app
+COPY package-lock.json /app
+
+RUN npm install
+
+#copy all the files in this directory to docker image folder
+COPY . /app
+
+# to run the server
+CMD ["node", "server.js"]
