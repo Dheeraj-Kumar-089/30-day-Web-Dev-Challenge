@@ -2,10 +2,10 @@ import cartModel from "../models/cart.model.js";
 import productModel from "../models/product.model.js";
 import { stockOfVariant } from "../dao/product.dao.js";
 import mongoose from "mongoose";
-// import { createOrder } from "../services/payment.service.js";
+import { createOrder } from "../services/payment.service.js";
 import { getCartDetails } from "../dao/cart.dao.js";
-// import paymentModel from "../models/payment.model.js";
-// import { validatePaymentVerification } from "razorpay/dist/utils/razorpay-utils.js";
+import paymentModel from "../models/payment.model.js";
+import { validatePaymentVerification } from "razorpay/dist/utils/razorpay-utils.js";
 import { config } from "../config/config.js";
 
 
@@ -349,6 +349,12 @@ export const verifyOrderController = async (req, res) => {
     payment.razorpay.signature = razorpay_signature
 
     await payment.save()
+
+    // Empty the cart after successful payment
+    await cartModel.findOneAndUpdate(
+        { user: payment.user },
+        { $set: { items: [] } }
+    )
 
     return res.status(200).json({
         message: "Payment verified successfully",

@@ -2,17 +2,73 @@ import React, { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { useCart } from '../hook/useCart'
 import { Link, useNavigate } from 'react-router' 
+import { useRazorpay } from 'react-razorpay'
 
 const SYMBOL = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
 
+const tokens = {
+    surface: '#fbf9f6',
+    surfaceLow: '#f5f3f0',
+    surfaceLowest: '#ffffff',
+    surfaceHigh: '#eae8e5',
+    surfaceHighest: '#e4e2df',
+    onSurface: '#1b1c1a',
+    onSurfaceVariant: '#4d463a',
+    secondary: '#7A6E63',
+    muted: '#B5ADA3',
+    primary: '#C9A96E',
+    primaryDark: '#745a27',
+    outlineVariant: '#d0c5b5',
+    outline: '#7f7668',
+}
+
 const Cart = () => {
   const { totalPrice, currency, items } = useSelector(state => state.cart || {})
-  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleRemoveCartItem } = useCart()
+  const { handleGetCart, handleIncrementCartItem, handleDecrementCartItem, handleRemoveCartItem,handleCreateCartOrder,handleVerifyCartOrder } = useCart()
   const navigate = useNavigate()
+  const { error, isLoading, Razorpay } = useRazorpay();
+    const user = useSelector(state => state.user)
+
 
   useEffect(() => {
     handleGetCart()
   }, [])
+
+
+  async function handleCheckout(){
+    console.log("order")
+    const order = await handleCreateCartOrder()
+    
+
+    const options = {
+            key: "rzp_test_T76IBph93wvunA",
+            amount: order.amount, // Amount in paise
+            currency: order.currency,
+            name: "Snitch",
+            description: "Test Transaction",
+            order_id: order.id, // Generate order_id on server
+            handler: async (response) => {
+
+                const isValid = await handleVerifyCartOrder(response)
+
+                if (isValid) {
+                    navigate(`/order-success?order_id=${response?.razorpay_order_id}`)
+                }
+            },
+            prefill: {
+                name: user?.fullname,
+                email: user?.email,
+                contact: user?.contact,
+            },
+            theme: {
+                color: tokens.primary,
+            },
+        };
+
+        const razorpayInstance = new Razorpay(options);
+        razorpayInstance.open();
+
+  }
 
   const sym = currency ? (SYMBOL[currency] ?? currency) : 'INR'
 
@@ -92,9 +148,9 @@ const Cart = () => {
                       }
                   }
 
-                  
                   const cartItemPrice = item.price;
-                  const currentProductPrice = product.price;
+                  // Use the variant's price to match the backend aggregation pipeline logic
+                  const currentProductPrice = product.variants?.price || product.price;
                   const priceSym = SYMBOL[currentProductPrice?.currency] ?? currentProductPrice?.currency ?? 'INR';
                   const priceAmountStr = currentProductPrice?.amount?.toLocaleString('en-IN') ?? '0';
 
@@ -259,7 +315,7 @@ const Cart = () => {
 
                 <div className="space-y-4">
                   <button 
-                    onClick={() => {/* Implement checkout */}}
+                    onClick={handleCheckout}
                     className="w-full bg-primary text-on-primary py-5 font-label-md text-label-md uppercase tracking-widest hover:bg-on-surface-variant transition-colors active:scale-[0.98] duration-150 cursor-pointer"
                   >
                     Proceed to Checkout

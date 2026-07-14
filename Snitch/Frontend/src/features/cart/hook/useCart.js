@@ -43,6 +43,7 @@ export const useCart = () => {
 
     async function handleVerifyCartOrder({ razorpay_order_id, razorpay_payment_id, razorpay_signature }) {
         const data = await verifyCartOrder({ razorpay_order_id, razorpay_payment_id, razorpay_signature })
+        await handleGetCart()
         return data.success
     }
 

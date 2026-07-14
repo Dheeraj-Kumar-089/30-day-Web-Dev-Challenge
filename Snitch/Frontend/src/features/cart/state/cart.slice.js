@@ -22,7 +22,8 @@ const cartSlice = createSlice({
 
             state.items = state.items.map(item => {
                 if (item.product._id === productId && item.variant === variantId) {
-                    state.totalPrice = (state.totalPrice || 0) + (item.product?.price?.amount || 0);
+                    const variantPrice = item.product?.variants?.price?.amount || 0;
+                    state.totalPrice = (state.totalPrice || 0) + variantPrice;
                     return { ...item, quantity: item.quantity + 1 }
                 } else {
                     return item
@@ -34,7 +35,8 @@ const cartSlice = createSlice({
 
             state.items = state.items.map(item => {
                 if (item.product._id === productId && item.variant === variantId) {
-                    state.totalPrice = Math.max(0, (state.totalPrice || 0) - (item.product?.price?.amount || 0));
+                    const variantPrice = item.product?.variants?.price?.amount || 0;
+                    state.totalPrice = Math.max(0, (state.totalPrice || 0) - variantPrice);
                     return { ...item, quantity: item.quantity - 1 }
                 } else {
                     return item
@@ -45,7 +47,8 @@ const cartSlice = createSlice({
             const { productId, variantId } = action.payload
             state.items = state.items.filter(item => {
                 if (item.product._id === productId && item.variant === variantId) {
-                    state.totalPrice = Math.max(0, (state.totalPrice || 0) - ((item.product?.price?.amount || 0) * item.quantity));
+                    const variantPrice = item.product?.variants?.price?.amount || 0;
+                    state.totalPrice = Math.max(0, (state.totalPrice || 0) - (variantPrice * item.quantity));
                     return false;
                 }
                 return true;

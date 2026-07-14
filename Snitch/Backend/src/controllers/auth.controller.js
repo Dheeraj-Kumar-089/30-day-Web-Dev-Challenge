@@ -61,7 +61,7 @@ export async function login(req, res) {
         if (!user) {
             return res.status(400).json({ message: "Invalid email or password" });
         }
-
+t 
         const isPasswordMatch = await user.comparePassword(password);
         if (!isPasswordMatch) {
             return res.status(400).json({ message: "Invalid password" });

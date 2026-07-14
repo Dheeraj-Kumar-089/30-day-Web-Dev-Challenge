@@ -9,7 +9,7 @@ import ProductDetail from "../features/products/pages/ProductDetail";
 import SellerProductDetails from "../features/products/pages/SellerProductDetails";
 import AppLayout from "./Applayout";
 import Cart from "../features/cart/pages/Cart.jsx";
-// import OrderSuccess from "../features/cart/pages/OrderSuccess";
+import OrderSuccess from "../features/cart/pages/OrderSuccess";
 
 export const routes = createBrowserRouter([
 
@@ -36,10 +36,10 @@ export const routes = createBrowserRouter([
                 path: "/cart",          // only logged in user can access the card page
                 element: <Protected> <Cart /></Protected>
             },
-            // {
-            //     path: "/order-success",
-            //     element: <OrderSuccess />
-            // },
+            {
+                path: "/order-success",
+                element: <OrderSuccess />
+            },
             {
                 path: "/seller",
                 children: [

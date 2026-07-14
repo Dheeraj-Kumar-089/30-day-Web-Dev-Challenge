@@ -1,5 +1,5 @@
 import express from "express"
-import { createProduct,getAllProducts,getSellerProducts,getProductDetails,addProductVariant } from "../controllers/product.controller.js"
+import { createProduct,getAllProducts,getSellerProducts,getProductDetails,addProductVariant, searchProducts } from "../controllers/product.controller.js"
 import { authenticateSeller } from "../middlewares/auth.middleware.js"
 import { validateSellerProduct } from "../validators/product.validator.js"
 import multer from "multer"
@@ -37,6 +37,13 @@ router.get("/seller", authenticateSeller, getSellerProducts)
  * @access Public
  */
 router.get("/", getAllProducts)
+
+/**
+ * @route GET /api/products/search
+ * @description Search products by title/description
+ * @access Public
+ */
+router.get("/search", searchProducts)
 
 /**
  * @route GET /api/products/detail/:id

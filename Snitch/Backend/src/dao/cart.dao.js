@@ -37,11 +37,11 @@ export async function getCartDetails(userId) {
                     price: {
                         $multiply: [
                             '$items.quantity',
-                            '$items.product.price.amount'
+                            '$items.product.variants.price.amount'
                         ]
                     },
                     currency:
-                        '$items.product.price.currency'
+                        '$items.product.variants.price.currency'
                 }
             }
         },
